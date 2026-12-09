@@ -90,7 +90,7 @@ class Result implements \ArrayAccess, \Countable, \Iterator
     /////////// CONSTRUCTOR ///////////
 
     /**
-     * @var array<int,array<int,int>>
+     * @var array<int,int|array<int,int>>
      *
      * @internal
      */
@@ -178,16 +178,8 @@ class Result implements \ArrayAccess, \Countable, \Iterator
                 }
 
                 sort($userResult[$key], \SORT_STRING);
-            } elseif ($value === null) {
-                $userResult[$key] = null;
             } else {
                 $userResult[$key][] = $election->getCandidateObjectFromKey($value);
-            }
-        }
-
-        foreach ($userResult as $key => $value) {
-            if ($value === null) {
-                $userResult[$key] = null;
             }
         }
 

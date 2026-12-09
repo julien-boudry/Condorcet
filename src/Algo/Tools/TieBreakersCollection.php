@@ -69,7 +69,7 @@ abstract class TieBreakersCollection
             $methodResults = $election->getResult($oneMethod)->rawRanking;
 
             foreach ($methodResults as $rankValue) {
-                foreach ($rankValue as $oneCandidateKey) {
+                foreach (\is_array($rankValue) ? $rankValue : [$rankValue] as $oneCandidateKey) {
                     if (\in_array($oneCandidateKey, $candidatesKeys, true)) {
                         $tooKeep[] = $oneCandidateKey;
                     }
