@@ -395,3 +395,10 @@ test('non standard parameters', function (): void {
 
     expect($cef->parameters['a non standard paRameter'])->toBe('7');
 });
+
+test('empty candidates parameter falls back to candidates parsed from votes', function (string $candidatesLine): void {
+    $cef = CondorcetElectionFormat::createFromString($candidatesLine . "\nB > A\n");
+
+    expect($cef->CandidatesParsedFromVotes)->toBeTrue();
+    expect($cef->candidates)->toBe(['A', 'B']);
+})->with(['#/Candidates: ;', '#/Candidates:   ']);

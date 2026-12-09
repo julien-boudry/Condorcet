@@ -173,16 +173,18 @@ class CondorcetElectionFormat implements ConverterExport, ConverterImport
         $this->file->setFlags(\SplFileObject::SKIP_EMPTY | \SplFileObject::DROP_NEW_LINE);
 
         $this->readParameters();
-        $this->interpretStandardParameters();
+        $candidates = $this->interpretStandardParameters();
 
-
-        // Parse candidate directly from votes
-        if (empty($this->candidates)) {
-            $this->parseCandidatesFromVotes();
+        // Parse candidate directly from votes (also if the candidates parameter is present but empty)
+        if (empty($candidates)) {
+            $candidates = $this->parseCandidatesFromVotes();
             $this->CandidatesParsedFromVotes = true;
         } else {
             $this->CandidatesParsedFromVotes = false;
         }
+
+        sort($candidates, \SORT_NATURAL);
+        $this->candidates = $candidates;
     }
 
     /**
@@ -230,12 +232,6 @@ class CondorcetElectionFormat implements ConverterExport, ConverterImport
 
     // Internal
 
-    protected function addCandidates(array $candidates): void
-    {
-        sort($candidates, \SORT_NATURAL);
-        $this->candidates = $candidates;
-    }
-
     protected function readParameters(): void
     {
         $parameters = [];
@@ -261,15 +257,20 @@ class CondorcetElectionFormat implements ConverterExport, ConverterImport
         $this->parameters = $parameters;
     }
 
-    protected function interpretStandardParameters(): void
+    /**
+     * @return array Candidates from the candidates parameter, empty if missing or empty.
+     */
+    protected function interpretStandardParameters(): array
     {
+        $candidates = null;
+
         foreach ($this->parameters as $parameterName => $parameterValue) {
             if ($parameter = StandardParameter::tryFrom(mb_strtolower($parameterName))) {
 
                 $parameterValue = $parameter->formatValue($parameterValue);
 
-                if (!isset($this->candidates) && $parameter === StandardParameter::CANDIDATES) {
-                    $this->addCandidates($parameterValue);
+                if ($candidates === null && $parameter === StandardParameter::CANDIDATES) {
+                    $candidates = $parameterValue;
                 } elseif (!isset($this->seatsToElect) && $parameter === StandardParameter::SEATS) {
                     $this->seatsToElect = $parameterValue;
                 } elseif (!isset($this->implicitRanking) && $parameter === StandardParameter::IMPLICIT) {
@@ -279,9 +280,11 @@ class CondorcetElectionFormat implements ConverterExport, ConverterImport
                 }
             }
         }
+
+        return $candidates ?? [];
     }
 
-    protected function parseCandidatesFromVotes(): void
+    protected function parseCandidatesFromVotes(): array
     {
         $this->file->rewind();
 
@@ -318,6 +321,6 @@ class CondorcetElectionFormat implements ConverterExport, ConverterImport
             }
         }
 
-        $this->addCandidates(array_keys($candidates));
+        return array_keys($candidates);
     }
 }
