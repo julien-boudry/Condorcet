@@ -59,7 +59,7 @@ abstract class Condorcet
     /**
      * @api
      */
-    final public const VERSION = '5.0.9';
+    final public const VERSION = '5.0.10';
 
     /**
      * @api

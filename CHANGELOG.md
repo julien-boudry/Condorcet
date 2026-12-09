@@ -2,6 +2,21 @@ CHANGELOG
 =========
 All notable changes to this project will be documented in this file.
 
+## [v5.0.10] - 2026-12-09
+### Description
+Bug fix release, wider `brick/math` compatibility and PHP 8.6 support.
+
+### Fixed
+- **Condorcet Election Format: empty candidates parameter**: a `#/Candidates:` header with no candidate (e.g. `#/Candidates: ;`) threw an `Error` (readonly property assigned twice). Candidates are now parsed from the votes, as when the parameter is absent, and `CandidatesParsedFromVotes` is `true`.
+- **`TieBreakersCollection::tieBreakerWithAnotherMethods()` ignored single-candidate ranks**: when a tie-breaker method returned a rank as a single candidate key instead of an array (Kemeny–Young, STV, Largest Remainder, Jefferson, Sainte-Laguë, or a third-party method), the rank was skipped with a PHP warning and the tie was not broken. Affects CPO-STV when `CPO_STV::$optionTieBreakerMethods` is customized with such methods.
+
+### Changed
+- `brick/math` version constraint now accepts `^0.14` to `^0.20` and `^1.0`.
+- PHP 8.6 added to the test matrix.
+
+### Internal
+- `Result`: removed the unreachable `null` rank branch in `makeUserRanking()` and fixed the `$rawRanking` PHPDoc type (`array<int,int|array<int,int>>`).
+
 ## [v5.0.9] - 2026-06-22
 ### Description
 New built-in vote constraints and a correctness fix for large combination sets.
