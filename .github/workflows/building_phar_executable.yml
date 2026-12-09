@@ -2,6 +2,17 @@ name: Building Phar Executable on release
 on:
   release:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to build and upload the Phar for (e.g. v5.0.10)'
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
 
 jobs:
   generate:
@@ -16,6 +27,8 @@ jobs:
     steps:
       - name: Checkout the repository
         uses: actions/checkout@v7
+        with:
+          ref: ${{ env.RELEASE_TAG }}
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -52,8 +65,6 @@ jobs:
         run: php /tmp/phar-composer.phar build .
 
       - name: Upload the artifacts
-        uses: skx/github-action-publish-binaries@master
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          args: '*.phar'
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$RELEASE_TAG" *.phar --clobber --repo "${{ github.repository }}"
