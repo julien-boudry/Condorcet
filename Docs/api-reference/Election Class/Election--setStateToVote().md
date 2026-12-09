@@ -1,6 +1,6 @@
 # public Election::setStateToVote
 
-> [Read it at the source](https://github.com/julien-boudry/Condorcet/blob/master/src/Election.php#L567)
+> [Read it at the source](https://github.com/julien-boudry/Condorcet/blob/master/src/Election.php#L574)
 
 ## Description    
 

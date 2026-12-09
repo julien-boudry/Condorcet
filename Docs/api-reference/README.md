@@ -2522,6 +2522,8 @@ _Including above methods from public API_
 * public MainTableStyle ()  
 * public __construct (Symfony\Component\Console\Input\InputInterface $input, Symfony\Component\Console\Output\OutputInterface $output)  
 * public ask (string $question, ?string $default = null, ?callable $validator = null): mixed  
+* public askFile (string $question): ?Symfony\Component\Console\Input\File\InputFile  
+* public askFiles (string $question): array  
 * public askHidden (string $question, ?callable $validator = null): mixed  
 * public askQuestion (Symfony\Component\Console\Question\Question $question): mixed  
 * public author (string $author): void  
@@ -2554,6 +2556,13 @@ _Including above methods from public API_
 * public methodResultSection (string $message): void  
 * public newLine (int $count = 1): void  
 * public note (array|string $message): void  
+* public outlineBlock (array|string $messages, ?string $type = null, ?string $style = null, bool $padding = true, bool $escape = true): void  
+* public outlineCaution (array|string $message): void  
+* public outlineError (array|string $message): void  
+* public outlineInfo (array|string $message): void  
+* public outlineNote (array|string $message): void  
+* public outlineSuccess (array|string $message): void  
+* public outlineWarning (array|string $message): void  
 * public progressAdvance (int $step = 1): void  
 * public progressFinish (): void  
 * public progressIterate (iterable $iterable, ?int $max = null): iterable  
@@ -2572,6 +2581,20 @@ _Including above methods from public API_
 * public write (Traversable|array|string $messages, bool $newline = false, int $type = 1): void  
 * public writeln (Traversable|array|string $messages, int $type = 1): void  
 * protected getErrorOutput (): Symfony\Component\Console\Output\OutputInterface  
+```
+
+#### `CondorcetPHP\Condorcet\Constraints\CompleteRanking implements CondorcetPHP\Condorcet\VoteConstraintInterface`  
+> [Read it at the source](https://github.com/julien-boudry/Condorcet/blob/master/src/Constraints/CompleteRanking.php#L24)
+
+```php
+* public static isVoteAllowed (CondorcetPHP\Condorcet\Election $election, CondorcetPHP\Condorcet\Vote $vote): bool  
+```
+
+#### `CondorcetPHP\Condorcet\Constraints\NoBlankVote implements CondorcetPHP\Condorcet\VoteConstraintInterface`  
+> [Read it at the source](https://github.com/julien-boudry/Condorcet/blob/master/src/Constraints/NoBlankVote.php#L21)
+
+```php
+* public static isVoteAllowed (CondorcetPHP\Condorcet\Election $election, CondorcetPHP\Condorcet\Vote $vote): bool  
 ```
 
 #### `CondorcetPHP\Condorcet\Constraints\NoTie implements CondorcetPHP\Condorcet\VoteConstraintInterface`  
@@ -2670,6 +2693,7 @@ _Including above methods from public API_
 * public string $buildByCondorcetVersion
 
 * public static preferBlobInsteadVarchar ()  
+* protected static isValidIdentifier (string $identifier): bool  
 * public __construct (PDO $bdd, bool $tryCreateTable = false, array $struct = [Entities,id,data])  
 * public buildByCondorcetVersion ()  
 * public closeTransaction (): void  
@@ -2688,6 +2712,7 @@ _Including above methods from public API_
 * protected initTransaction (): void  
 * protected prepare ()  
 * protected queryError ()  
+* protected quoteIdentifier (string $identifier): string  
 * protected sliceInput (array $input): void  
 * protected struct ()  
 * protected transaction ()  
@@ -3724,10 +3749,9 @@ _Including above methods from public API_
 * public seatsToElect ()  
 * public setDataToAnElection (CondorcetPHP\Condorcet\Election $election = new CondorcetPHP\Condorcet\Election, ?Closure $callBack = null): CondorcetPHP\Condorcet\Election  
 * public voteWeight ()  
-* protected addCandidates (array $candidates): void  
 * protected file ()  
-* protected interpretStandardParameters (): void  
-* protected parseCandidatesFromVotes (): void  
+* protected interpretStandardParameters (): array  
+* protected parseCandidatesFromVotes (): array  
 * protected readParameters (): void  
 ```
 
